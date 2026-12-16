@@ -1,37 +1,37 @@
-# 04 · Derin Öğrenme ile Regresyon ve Sınıflandırma
+# Derin Öğrenme ile Regresyon ve Sınıflandırma
 
-Bu ödevde derin öğrenme modellerini tablo verisi üzerinde klasik makine öğrenmesi yöntemleriyle karşılaştırdım. Beton basınç dayanımı çalışması hem regresyon hem çok sınıflı sınıflandırma içeriyor. Titanic çalışması ise küçük veri setlerinde aşırı öğrenmeyi okumaya ve kontrol etmeye odaklanıyor.
+Beton basınç dayanımını tahmin eden bir yapay sinir ağıyla tablo verisinde regresyon ve sınıflandırma akışlarını kuran, Titanic verisinde ise aşırı öğrenmeyi dropout ve erken durdurma ile inceleyen bir derin öğrenme projesi. Geleneksel makine öğrenmesi modelleri aynı veri bölünmeleriyle karşılaştırma amacıyla kullanılır.
 
-## Çalışmalar
+## Projeler
 
 ### Beton basınç dayanımı
 
-[ANN - DEEP Learning - Concrete Compressive Strength - Regression & Classification.ipynb](ANN%20-%20%20DEEP%20Learning%20-%20Concrete%20Compressive%20Strength%20-%20Regression%20%20%26%20Classification.ipynb) çalışmasında `Cement`, `Slag`, `FlyAsh`, `Water`, `Plasticizer`, `CoarseAgg`, `FineAgg` ve `Age` özellikleri kullanılarak `Strength` değeri tahmin ediliyor.
+[beton-basinc-dayanimi.ipynb](beton-basinc-dayanimi.ipynb) çalışmasında `Cement`, `Slag`, `FlyAsh`, `Water`, `Plasticizer`, `CoarseAgg`, `FineAgg` ve `Age` özelliklerinden `Strength` değeri tahmin edilir.
 
-- Regresyonda CatBoost yaklaşık `R² = 0,937`, XGBoost `R² = 0,923` sonucunu veriyor. Keras tabanlı yapay sinir ağı aynı karşılaştırmada daha güçlü sonuç veren ağaç modellerinin gerisinde kalıyor.
-- Sınıflandırma bölümünde en iyi klasik model `GradientBoostingClassifier` ve doğruluk değeri yaklaşık `%88,3`. Bu sonuç, küçük ve dengesiz tablo verilerinde ağaç tabanlı yöntemlerin neden hala güçlü bir başlangıç noktası olduğunu gösteriyor.
+- Regresyonda CatBoost yaklaşık `R² = 0,94`, XGBoost `R² ≈ 0,92` sonucunu verir. Keras tabanlı yapay sinir ağı aynı karşılaştırmada daha güçlü sonuç veren ağaç modellerinin gerisinde kalır.
+- Sınıflandırma bölümünde en iyi klasik model `GradientBoostingClassifier` ve doğruluk değeri yaklaşık `%88,3` olur. Küçük ve dengesiz tablo verilerinde ağaç tabanlı yöntemler güçlü bir başlangıç noktası sağlar.
 
-### Titanic ile derin öğrenme ve overfitting
+### Titanic ile derin öğrenme ve aşırı öğrenme
 
-[DL-Titanic.ipynb](DL-Titanic.ipynb) çalışmasında yoğun katmanlar, dropout ve erken durdurma içeren bir sinir ağı kuruluyor. Eğitim doğruluğu `%92-93` seviyesine yaklaşırken doğrulama doğruluğu `%84-88` bandında kalıyor. Eğitim ve doğrulama kayıplarının ayrışması aşırı öğrenmeyi görünür kılıyor, `EarlyStopping` ise en iyi doğrulama ağırlıklarını geri yüklüyor.
+[titanic-derin-ogrenme.ipynb](titanic-derin-ogrenme.ipynb) çalışmasında yoğun katmanlar, dropout ve erken durdurma içeren bir sinir ağı kurulur. Eğitim doğruluğu `%92-93` seviyesine yaklaşırken doğrulama doğruluğu `%84-88` bandında kalır. Eğitim ve doğrulama kayıplarının ayrışması aşırı öğrenmeyi görünür kılar, `EarlyStopping` ise en iyi doğrulama ağırlıklarını geri yükler.
 
 ## Dosyalar
 
 | Dosya | Açıklama |
 | --- | --- |
-| [Beton dayanımı notebooku](ANN%20-%20%20DEEP%20Learning%20-%20Concrete%20Compressive%20Strength%20-%20Regression%20%20%26%20Classification.ipynb) | Özellik mühendisliği, klasik modeller, Keras ANN, regresyon ve sınıflandırma |
-| [DL-Titanic.ipynb](DL-Titanic.ipynb) | Titanic için sinir ağı, dropout, early stopping ve öğrenme eğrileri |
+| [beton-basinc-dayanimi.ipynb](beton-basinc-dayanimi.ipynb) | Özellik mühendisliği, klasik modeller, Keras yapay sinir ağı, regresyon ve sınıflandırma |
+| [titanic-derin-ogrenme.ipynb](titanic-derin-ogrenme.ipynb) | Titanic için sinir ağı, dropout, erken durdurma ve öğrenme eğrileri |
 
-## Veri seti
+## Veri Seti
 
 | Beklenen dosya | Açıklama |
 | --- | --- |
 | `Concrete_Data.xls` | Beton özellikleri ve basınç dayanımı |
 | `ttrain.csv`, `ttest.csv` | Titanic eğitim ve test ayrımı |
 
-Titanic çalışması Kaggle Titanic yarışmasındaki standart `train.csv` ve `test.csv` dosyalarının `ttrain.csv` ve `ttest.csv` adlarıyla kullanıldığı düzene sahip. Tüm veri dosyaları depoya eklenmedi. Notebookları yeniden çalıştırmak için ilgili dosyaları depo köküne koymak gerekiyor.
+Titanic çalışması Kaggle Titanic yarışmasındaki standart `train.csv` ve `test.csv` dosyalarının `ttrain.csv` ve `ttest.csv` adlarıyla kullanıldığı düzene sahip. Veri dosyaları depoya eklenmedi. Notebookları yeniden çalıştırmak için ilgili dosyaları depo köküne koymak yeterli.
 
-## Çalıştırma
+## Kurulum ve Çalıştırma
 
 ```powershell
 python -m pip install pandas numpy scikit-learn xgboost catboost tensorflow xlrd matplotlib seaborn jupyter
